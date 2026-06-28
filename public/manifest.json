@@ -1,0 +1,8 @@
+{
+  "short_name": "Facturo",
+  "name": "Facturo — Gestion des factures",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1976d2",
+  "background_color": "#ffffff"
+}

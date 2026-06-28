@@ -1,0 +1,16 @@
+# Dépendances Node
+node_modules/
+
+# Fichier de variables d'environnement (contient les clés Firebase — NE PAS committer)
+.env
+.env.local
+
+# Build de production
+build/
+
+# Logs
+npm-debug.log*
+
+# Système
+.DS_Store
+Thumbs.db

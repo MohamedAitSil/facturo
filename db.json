@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "id": "art_001",
+      "designation": "Laptop Dell Inspiron 15",
+      "prixUnitaire": 8000,
+      "unite": "pièce",
+      "categorieId": "cat_info",
+      "actif": true
+    },
+    {
+      "id": "art_002",
+      "designation": "Écran Samsung 24 pouces",
+      "prixUnitaire": 2500,
+      "unite": "pièce",
+      "categorieId": "cat_info",
+      "actif": true
+    },
+    {
+      "id": "art_003",
+      "designation": "Formation React JS (5 jours)",
+      "prixUnitaire": 3500,
+      "unite": "session",
+      "categorieId": "cat_form",
+      "actif": true
+    },
+    {
+      "id": "art_004",
+      "designation": "Maintenance informatique",
+      "prixUnitaire": 500,
+      "unite": "heure",
+      "categorieId": "cat_serv",
+      "actif": true
+    },
+    {
+      "id": "art_005",
+      "designation": "Clavier + Souris",
+      "prixUnitaire": 350,
+      "unite": "ensemble",
+      "categorieId": "cat_info",
+      "actif": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_info",
+      "nom": "Informatique",
+      "tauxTVA": 20
+    },
+    {
+      "id": "cat_serv",
+      "nom": "Services",
+      "tauxTVA": 10
+    },
+    {
+      "id": "cat_form",
+      "nom": "Formation",
+      "tauxTVA": 0
+    }
+  ],
+  "parametres": [
+    {
+      "id": "config",
+      "nomEntreprise": "Facturo SARL",
+      "adresse": "123 Boulevard Mohammed V, Casablanca 20000, Maroc",
+      "telephone": "0522 00 00 00",
+      "email": "contact@facturo.ma",
+      "ice": "000123456789000",
+      "rc": "123456",
+      "devise": "MAD",
+      "prefixeFacture": "FAC",
+      "conditionsPaiement": "Paiement à 30 jours"
+    }
+  ]
+}
