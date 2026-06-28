@@ -1,148 +1,115 @@
 // ============================================================
-// jsonService.js — Service JSON Server
-// Ce fichier gère les appels vers JSON Server (port 3001).
-// JSON Server simule une vraie API REST.
-// On utilise axios pour faire les requêtes HTTP.
-// Données gérées : Articles, Catégories, Paramètres
+// jsonService.js — Service Firebase (remplace JSON Server)
+// Ce fichier gere les memes donnees (Articles, Categories,
+// Parametres) mais via Firebase Realtime Database, pour que
+// le site fonctionne en ligne sans serveur local.
+// Les noms de fonctions sont identiques a l'ancienne version,
+// donc aucun autre fichier du projet n'a besoin d'etre modifie.
 // ============================================================
 
-import axios from "axios";
-
-// URL de base de JSON Server (lancé avec : npx json-server db.json --port 3001)
-const BASE_URL = "http://localhost:3001";
-
-// Instance axios avec l'URL de base configurée
-const api = axios.create({
-  baseURL: BASE_URL,
-  headers: {
-    "Content-Type": "application/json"
-  }
-});
+import {
+  ref,
+  get,
+  set,
+  push,
+  update,
+  remove
+} from "firebase/database";
+import { database } from "../firebase";
 
 // ===========================================================
 // SECTION ARTICLES
 // ===========================================================
 
-// ----------------------------------------------------------
-// Récupérer tous les articles
-// GET /articles
-// ----------------------------------------------------------
 export const getArticles = async () => {
-  const reponse = await api.get("/articles");
-  return reponse.data;
+  const refArticles = ref(database, "articles");
+  const snapshot = await get(refArticles);
+  if (!snapshot.exists()) return [];
+  const donnees = snapshot.val();
+  return Object.keys(donnees).map((cle) => ({ id: cle, ...donnees[cle] }));
 };
 
-// ----------------------------------------------------------
-// Récupérer uniquement les articles actifs
-// ----------------------------------------------------------
 export const getArticlesActifs = async () => {
-  const reponse = await api.get("/articles?actif=true");
-  return reponse.data;
+  const tous = await getArticles();
+  return tous.filter((a) => a.actif === true);
 };
 
-// ----------------------------------------------------------
-// Récupérer un article par son id
-// GET /articles/:id
-// ----------------------------------------------------------
 export const getArticleParId = async (id) => {
-  const reponse = await api.get(`/articles/${id}`);
-  return reponse.data;
+  const refArticle = ref(database, `articles/${id}`);
+  const snapshot = await get(refArticle);
+  if (!snapshot.exists()) return null;
+  return { id, ...snapshot.val() };
 };
 
-// ----------------------------------------------------------
-// Ajouter un nouvel article
-// POST /articles
-// ----------------------------------------------------------
 export const ajouterArticle = async (donnees) => {
-  const reponse = await api.post("/articles", {
+  const refArticles = ref(database, "articles");
+  const nouvelleRef = await push(refArticles, {
     ...donnees,
     actif: true
   });
-  return reponse.data;
+  return { id: nouvelleRef.key, ...donnees, actif: true };
 };
 
-// ----------------------------------------------------------
-// Modifier un article existant
-// PUT /articles/:id  (remplace tout l'objet)
-// ----------------------------------------------------------
 export const modifierArticle = async (id, donnees) => {
-  const reponse = await api.put(`/articles/${id}`, donnees);
-  return reponse.data;
+  const refArticle = ref(database, `articles/${id}`);
+  await update(refArticle, donnees);
+  return { id, ...donnees };
 };
 
-// ----------------------------------------------------------
-// Supprimer un article
-// DELETE /articles/:id
-// ----------------------------------------------------------
 export const supprimerArticle = async (id) => {
-  await api.delete(`/articles/${id}`);
+  const refArticle = ref(database, `articles/${id}`);
+  await remove(refArticle);
 };
 
 // ===========================================================
-// SECTION CATÉGORIES
+// SECTION CATEGORIES
 // ===========================================================
 
-// ----------------------------------------------------------
-// Récupérer toutes les catégories
-// GET /categories
-// ----------------------------------------------------------
 export const getCategories = async () => {
-  const reponse = await api.get("/categories");
-  return reponse.data;
+  const refCategories = ref(database, "categories");
+  const snapshot = await get(refCategories);
+  if (!snapshot.exists()) return [];
+  const donnees = snapshot.val();
+  return Object.keys(donnees).map((cle) => ({ id: cle, ...donnees[cle] }));
 };
 
-// ----------------------------------------------------------
-// Récupérer une catégorie par son id
-// ----------------------------------------------------------
 export const getCategorieParId = async (id) => {
-  const reponse = await api.get(`/categories/${id}`);
-  return reponse.data;
+  const refCategorie = ref(database, `categories/${id}`);
+  const snapshot = await get(refCategorie);
+  if (!snapshot.exists()) return null;
+  return { id, ...snapshot.val() };
 };
 
-// ----------------------------------------------------------
-// Ajouter une nouvelle catégorie
-// POST /categories
-// ----------------------------------------------------------
 export const ajouterCategorie = async (donnees) => {
-  const reponse = await api.post("/categories", donnees);
-  return reponse.data;
+  const refCategories = ref(database, "categories");
+  const nouvelleRef = await push(refCategories, donnees);
+  return { id: nouvelleRef.key, ...donnees };
 };
 
-// ----------------------------------------------------------
-// Modifier une catégorie
-// PUT /categories/:id
-// ----------------------------------------------------------
 export const modifierCategorie = async (id, donnees) => {
-  const reponse = await api.put(`/categories/${id}`, donnees);
-  return reponse.data;
+  const refCategorie = ref(database, `categories/${id}`);
+  await update(refCategorie, donnees);
+  return { id, ...donnees };
 };
 
-// ----------------------------------------------------------
-// Supprimer une catégorie
-// DELETE /categories/:id
-// ----------------------------------------------------------
 export const supprimerCategorie = async (id) => {
-  await api.delete(`/categories/${id}`);
+  const refCategorie = ref(database, `categories/${id}`);
+  await remove(refCategorie);
 };
 
 // ===========================================================
-// SECTION PARAMÈTRES
+// SECTION PARAMETRES
 // ===========================================================
 
-// ----------------------------------------------------------
-// Récupérer les paramètres de l'entreprise
-// Il n'y a qu'un seul enregistrement avec id="config"
-// ----------------------------------------------------------
 export const getParametres = async () => {
-  const reponse = await api.get("/parametres/config");
-  return reponse.data;
+  const refParametres = ref(database, "parametres/config");
+  const snapshot = await get(refParametres);
+  if (!snapshot.exists()) return null;
+  return { id: "config", ...snapshot.val() };
 };
 
-// ----------------------------------------------------------
-// Modifier les paramètres de l'entreprise
-// PUT /parametres/config
-// ----------------------------------------------------------
 export const modifierParametres = async (donnees) => {
-  const reponse = await api.put("/parametres/config", donnees);
-  return reponse.data;
+  const refParametres = ref(database, "parametres/config");
+  await set(refParametres, donnees);
+  return { id: "config", ...donnees };
 };

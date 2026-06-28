@@ -227,7 +227,7 @@ Le graphique mensuel (Recharts) agrège les montants par mois pour l'année en c
 
 | Rôle | Email | Mot de passe |
 |------|-------|-------------|
-| Administrateur | admin@facturo.ma | Admin1234 |
+| Administrateur | c | Admin1234 |
 | Comptable | user@facturo.ma | User1234 |
 
 ---
